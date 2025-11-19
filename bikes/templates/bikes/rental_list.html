@@ -1,0 +1,27 @@
+{% extends "bikes/base.html" %}
+
+{% block content %}
+<h2>Alquileres</h2>
+
+<a href="{% url 'bikes:rental_add' %}">Registrar Alquiler</a>
+
+<table>
+    <tr>
+        <th>Usuario</th>
+        <th>Bicicleta</th>
+        <th>Inicio</th>
+        <th>Fin</th>
+        <th>Costo</th>
+    </tr>
+
+    {% for r in rentals %}
+    <tr>
+        <td>{{ r.user }}</td>
+        <td>{{ r.bike }}</td>
+        <td>{{ r.start_time }}</td>
+        <td>{{ r.end_time|default:"En curso" }}</td>
+        <td>{{ r.cost|default:"-" }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

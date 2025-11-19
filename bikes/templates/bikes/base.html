@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}BikeRent{% endblock %}</title>
+    {% load static %}
+
+    <style>
+        body {
+            background: #f0f2f5;
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            color: #222;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        header img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        nav a {
+            margin-right: 15px;
+            text-decoration: none;
+            color: #0077cc;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        h1, h2 {
+            color: #333;
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+    background: #000;
+    color: #fff;
+    font-weight: bold;
+}
+
+        a.btn {
+            display: inline-block;
+            padding: 8px 12px;
+            background: #0077cc;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        a.btn:hover {
+            background: #005fa3;
+        }
+
+        button {
+            padding: 8px 14px;
+            background: #0077cc;
+            border: none;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #005fa3;
+        }
+
+        form {
+            background: white;
+            padding: 20px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+            border-radius: 4px;
+            max-width: 500px;
+        }
+    </style>
+</head>
+<body>
+
+<header style="text-align:center; margin-bottom:20px;">
+    {% load static %}
+    <img src="{% static 'bikes/banner.png' %}" alt="Banner Bicicletas" style="max-width:90px;">
+    <h1>Sistema de Gestión de Bicicletas</h1>
+</header>
+
+<nav>
+    <a href="{% url 'bikes:user_list' %}">Usuarios</a>
+    <a href="{% url 'bikes:station_list' %}">Estaciones</a>
+    <a href="{% url 'bikes:bike_list' %}">Bicicletas</a>
+    <a href="{% url 'bikes:rental_list' %}">Alquileres</a>
+    <a href="/admin/">Admin</a>
+</nav>
+
+<hr>
+
+{% block content %}{% endblock %}
+
+</body>
+</html>
+

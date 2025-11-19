@@ -1,0 +1,28 @@
+{% extends "bikes/base.html" %}
+
+{% block content %}
+<h2>Estaciones</h2>
+
+<a href="{% url 'bikes:station_add' %}">Agregar Estación</a>
+
+<table>
+    <tr>
+        <th>Nombre</th>
+        <th>Dirección</th>
+        <th>Ciudad</th>
+        <th>Acciones</th>
+    </tr>
+
+    {% for s in stations %}
+    <tr>
+        <td>{{ s.name }}</td>
+        <td>{{ s.address }}</td>
+        <td>{{ s.city }}</td>
+        <td>
+            <a href="{% url 'bikes:station_edit' s.id %}">Editar</a> |
+            <a href="{% url 'bikes:station_delete' s.id %}">Eliminar</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
